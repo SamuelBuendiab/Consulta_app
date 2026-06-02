@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consulta</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<h2>Bienvenido {{ user.username }}</h2>
+
+{% if user.role == "admin" %}
+  <a href="/admin" class="btn">Panel Admin</a>
+{% endif %}
+
+<a href="/logout" class="btn btn-danger">Cerrar sesión</a>
+
+
+<hr>
+
+<div id="loader" class="loader" style="display:none;">
+  🔄 Cargando resultados...
+</div>
+
+
+<h3>Buscar BASE_GENERAL_INICIAL</h3>
+<select id="campo1">
+  <option value="RADICADO">RADICADO</option>
+  <option value="NIT">NIT</option>
+</select>
+<input id="valor1">
+<button type="button" onclick="buscarTabla1()">Buscar</button>
+<button type="button" onclick="exportarTabla1()">Exportar</button>
+<div id="tabla-container-1" class="tabla-container"></div>
+
+
+<hr>
+
+<h3>Buscar BASE_SIN_ASIGNAR</h3>
+<select id="campo2">
+  <option value="RADICADO">RADICADO</option>
+  <option value="NIT">NIT</option>
+</select>
+<input id="valor2">
+<button type="button" onclick="buscarTabla2()">Buscar</button>
+<button type="button" onclick="exportarTabla2()">Exportar</button>
+<div id="tabla-container-2" class="tabla-container"></div>
+
+
+<hr>
+
+<h3>Subir TXT por RADICADO</h3>
+<form id="formSubir">
+<select name="tabla" id="tabla">
+  <option value="base_general">BASE_GENERAL_INICIAL</option>
+  <option value="sin_asignar">BASE_SIN_ASIGNAR_PROCESABLES</option>
+</select>
+  <input type="file" id="file" accept=".txt">
+  <button type="button" onclick="subirArchivo()">Descargar CSV</button>
+  <progress id="progressBar" value="0" max="100" style="width:300px;"></progress>
+<span id="progressText"></span>
+
+</form>
+
+<script src="/static/js/home.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Panel Admin</title>
+  <style>
+    body {
+      font-family: Arial;
+      font-size: 13px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 60%;
+    }
+
+    th, td {
+      border: 1px solid #999;
+      padding: 6px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    button {
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Panel Admin</h2>
+
+<form method="post" action="/admin" style="margin-bottom:20px;">
+  Usuario:
+  <input name="username" required style="padding:5px;">
+  Contraseña:
+  <input name="password" type="password" required style="padding:5px;">
+  <button type="submit">Crear Usuario</button>
+</form>
+
+<h3>Usuarios</h3>
+
+<table>
+  <tr>
+    <th>Usuario</th>
+    <th>Rol</th>
+    <th>Acciones</th>
+  </tr>
+
+  {% for u, r in users %}
+    {% if u != "admin" %}
+    <tr>
+      <td>{{ u }}</td>
+      <td>{{ r }}</td>
+      <td>
+        <form method="post" action="/admin/delete/{{ u }}" style="display:inline;">
+          <button class="btn-danger">Eliminar</button>
+        </form>
+
+        <form method="get" action="/admin/change_password/{{ u }}" style="display:inline;">
+          <button>Cambiar Contraseña</button>
+        </form>
+      </td>
+    </tr>
+    {% endif %}
+  {% endfor %}
+</table>
+
+<br>
+<a href="/">Volver</a>
+
+</body>
+</html>
